@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head><title>Nova Reunião</title></head>
+<body>
+<th:block th:fragment="content">
+    <h1 class="mb-4">Nova Reunião</h1>
+    <form th:action="@{/reunioes/salvar}" th:object="${reuniao}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="mb-3">
+            <label class="form-label">Colegiado</label>
+            <select name="colegiadoId" class="form-select" required>
+                <option value="">Selecione</option>
+                <option th:each="c : ${colegiados}" th:value="${c.id}" th:text="${c.nome}"></option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Data e Hora</label>
+            <input type="datetime-local" th:field="*{dataHora}" class="form-control" required/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Coordenador</label>
+            <select name="coordenadorId" class="form-select" required>
+                <option value="">Selecione</option>
+                <option th:each="p : ${coordenadores}" th:value="${p.id}" th:text="${p.nome}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Criar reunião</button>
+        <a th:href="@{/reunioes}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</th:block>
+</body>
+</html>

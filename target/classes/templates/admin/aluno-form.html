@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head><title>Aluno</title></head>
+<body>
+<th:block th:fragment="content">
+    <h1 class="mb-4" th:text="${aluno.id != null} ? 'Editar Aluno' : 'Novo Aluno'"></h1>
+    <form th:action="@{/admin/alunos/salvar}" th:object="${aluno}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Nome</label>
+                <input type="text" th:field="*{nome}" class="form-control" required/>
+                <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">E-mail</label>
+                <input type="email" th:field="*{email}" class="form-control" required/>
+                <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Matrícula</label>
+                <input type="text" th:field="*{matricula}" class="form-control" required/>
+                <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('matricula')}" th:errors="*{matricula}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Senha</label>
+                <input type="password" th:field="*{senhaHash}" class="form-control" th:placeholder="${aluno.id != null} ? 'Deixe em branco para manter' : ''"/>
+                <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('senhaHash')}" th:errors="*{senhaHash}"></div>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Curso</label>
+            <select th:field="*{curso.id}" class="form-select" required>
+                <option value="">Selecione</option>
+                <option th:each="c : ${cursos}" th:value="${c.id}" th:text="${c.nome}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a th:href="@{/admin/alunos}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head><title>Assunto</title></head>
+<body>
+<th:block th:fragment="content">
+    <h1 class="mb-4" th:text="${assunto.id != null} ? 'Editar Assunto' : 'Novo Assunto'"></h1>
+    <form th:action="@{/admin/assuntos/salvar}" th:object="${assunto}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="mb-3">
+            <label class="form-label">Descrição</label>
+            <input type="text" th:field="*{descricao}" class="form-control" required/>
+            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a th:href="@{/admin/assuntos}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</th:block>
+</body>
+</html>

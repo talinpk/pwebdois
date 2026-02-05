@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: sistema-colegiado
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/colegiado
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+
+  # Perfil dev: usar H2 em memória (comente datasource acima e use o abaixo)
+  #  datasource:
+  #    url: jdbc:h2:mem:colegiado;DB_CLOSE_DELAY=-1
+  #    username: sa
+  #    password:
+  #    driver-class-name: org.h2.Driver
+  #  h2:
+  #    console:
+  #      enabled: true
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_schema: public
+    open-in-view: false
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+
+server:
+  port: 8080
+
+# Armazenamento de PDFs (REQFUNC 16)
+app:
+  upload-dir: ${user.home}/colegiado-uploads
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    br.edu.colegiado: DEBUG

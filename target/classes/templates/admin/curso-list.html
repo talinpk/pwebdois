@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head><title>Cursos</title></head>
+<body>
+<th:block th:fragment="content">
+<div th:with="pageTitle='Cursos'">
+    <h1 class="mb-4">Cursos</h1>
+    <a th:href="@{/admin/cursos/novo}" class="btn btn-primary mb-3"><i class="bi bi-plus-lg"></i> Novo</a>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Id</th>
+                    <th>Nome</th>
+                    <th>Descrição</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="c : ${cursos}">
+                    <td th:text="${c.id}"></td>
+                    <td th:text="${c.nome}"></td>
+                    <td th:text="${c.descricao}"></td>
+                    <td>
+                        <a th:href="@{/admin/cursos/editar/{id}(id=${c.id})}" class="btn btn-sm btn-outline-primary">Editar</a>
+                        <form th:action="@{/admin/cursos/excluir/{id}(id=${c.id})}" method="post" class="d-inline" onsubmit="return confirm('Excluir este curso?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</th:block>
+</body>
+</html>

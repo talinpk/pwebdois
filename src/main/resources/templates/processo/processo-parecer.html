@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head><title>Parecer do relator</title></head>
+<body>
+<th:block th:fragment="content">
+    <h1 class="mb-4">Decisão e parecer do relator (REQFUNC 11)</h1>
+    <div class="card mb-3">
+        <div class="card-body">
+            <p><strong>Processo #</strong><span th:text="${processo.id}"></span></p>
+            <p><strong>Assunto:</strong> <span th:text="${processo.assunto != null} ? ${processo.assunto.descricao} : ''"></span></p>
+            <p><strong>Relator:</strong> <span th:text="${processo.relator != null} ? ${processo.relator.nome} : ''"></span></p>
+        </div>
+    </div>
+    <form th:action="@{/processos/parecer}" method="post">
+        <input type="hidden" name="processoId" th:value="${processo.id}"/>
+        <div class="mb-3">
+            <label class="form-label">Decisão do relator</label>
+            <select name="decisaoRelator" class="form-select">
+                <option value="">-- Selecione --</option>
+                <option value="true" th:selected="${processo.decisaoRelator == true}">Favorável</option>
+                <option value="false" th:selected="${processo.decisaoRelator == false}">Desfavorável</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Parecer (texto)</label>
+            <textarea name="parecer" class="form-control" rows="5" th:text="${processo.parecer}"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a th:href="@{/processos}" class="btn btn-secondary">Voltar</a>
+    </form>
+</th:block>
+</body>
+</html>

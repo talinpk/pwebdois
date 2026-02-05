@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head><title>Distribuir processo</title></head>
+<body>
+<th:block th:fragment="content">
+    <h1 class="mb-4">Distribuir processo ao relator (REQFUNC 8)</h1>
+    <div class="card mb-4">
+        <div class="card-body">
+            <p><strong>Processo #</strong><span th:text="${processo.id}"></span></p>
+            <p><strong>Assunto:</strong> <span th:text="${processo.assunto != null} ? ${processo.assunto.descricao} : ''"></span></p>
+            <p><strong>Aluno:</strong> <span th:text="${processo.aluno != null} ? ${processo.aluno.nome} : ''"></span></p>
+        </div>
+    </div>
+    <form th:action="@{/processos/distribuir}" method="post">
+        <input type="hidden" name="processoId" th:value="${processo.id}"/>
+        <div class="mb-3">
+            <label class="form-label">Relator</label>
+            <select name="relatorId" class="form-select" required>
+                <option value="">Selecione o relator</option>
+                <option th:each="p : ${professores}" th:value="${p.id}" th:text="${p.nome}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Distribuir</button>
+        <a th:href="@{/processos}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</th:block>
+</body>
+</html>

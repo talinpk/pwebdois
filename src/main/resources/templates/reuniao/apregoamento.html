@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head><title>Apregoamento</title></head>
+<body>
+<th:block th:fragment="content">
+    <h1 class="mb-4">Apregoamento (REQFUNC 11)</h1>
+    <p class="text-muted">Reunião #<span th:text="${reuniao.id}"></span> - <span th:text="${reuniao.colegiado != null} ? ${reuniao.colegiado.nome} : ''"></span></p>
+
+    <div th:each="item : ${reuniao.pauta}" class="card mb-3">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>Processo #<span th:text="${item.processo.id}"></span> - <span th:text="${item.processo.assunto != null} ? ${item.processo.assunto.descricao} : ''"></span></span>
+            <span class="badge bg-info">Relator: <span th:text="${item.processo.relator != null} ? ${item.processo.relator.nome} : ''"></span>
+                <span th:if="${item.processo.decisaoRelator != null}" th:text="'(' + (${item.processo.decisaoRelator} ? 'Favorável' : 'Desfavorável') + ')'"></span>
+            </span>
+        </div>
+        <div class="card-body">
+            <p th:if="${item.processo.parecer}" class="small text-muted"><strong>Parecer:</strong> <span th:text="${item.processo.parecer}"></span></p>
+            <p class="mb-2">Registrar votos (justificativa opcional - REQFUNC 5):</p>
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead><tr><th>Professor</th><th>Voto</th></tr></thead>
+                    <tbody>
+                        <tr th:each="part : ${reuniao.participantes}">
+                            <td th:text="${part.professor.nome}"></td>
+                            <td>
+                                <form th:action="@{/reunioes/{id}/voto(id=${reuniao.id})}" method="post" class="d-inline-block me-1">
+                                    <input type="hidden" name="processoId" th:value="${item.processo.id}"/>
+                                    <input type="hidden" name="professorId" th:value="${part.professor.id}"/>
+                                    <input type="hidden" name="favoravel" value="true"/>
+                                    <input type="text" name="justificativa" class="form-control form-control-sm d-inline-block mb-1" style="width: 180px;" placeholder="Justificativa (opcional)" maxlength="500"/>
+                                    <button type="submit" class="btn btn-sm btn-success d-block">Favorável</button>
+                                </form>
+                                <form th:action="@{/reunioes/{id}/voto(id=${reuniao.id})}" method="post" class="d-inline-block">
+                                    <input type="hidden" name="processoId" th:value="${item.processo.id}"/>
+                                    <input type="hidden" name="professorId" th:value="${part.professor.id}"/>
+                                    <input type="hidden" name="favoravel" value="false"/>
+                                    <input type="text" name="justificativa" class="form-control form-control-sm d-inline-block mb-1" style="width: 180px;" placeholder="Justificativa (opcional)" maxlength="500"/>
+                                    <button type="submit" class="btn btn-sm btn-danger d-block">Desfavorável</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <form th:action="@{/reunioes/{id}/encerrar(id=${reuniao.id})}" method="post" class="mt-4" onsubmit="return confirm('Encerrar reunião e travar os dados? (REQFUNC 12)');">
+        <button type="submit" class="btn btn-warning">Encerrar reunião</button>
+    </form>
+    <a th:href="@{/reunioes}" class="btn btn-secondary">Voltar</a>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/layout :: layout(~{::content})}">
+<head><title>Colegiado</title></head>
+<body>
+<th:block th:fragment="content">
+    <h1 class="mb-4" th:text="${colegiado.id != null} ? 'Editar Colegiado' : 'Novo Colegiado'"></h1>
+    <form th:action="@{/admin/colegiados/salvar}" th:object="${colegiado}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <div class="mb-3">
+            <label class="form-label">Nome</label>
+            <input type="text" th:field="*{nome}" class="form-control" required/>
+            <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Descrição</label>
+            <textarea th:field="*{descricao}" class="form-control" rows="2"></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Membros (professores)</label>
+            <div class="border rounded p-2" style="max-height: 200px; overflow-y: auto;">
+                <th:block th:each="p : ${professores}">
+                    <div class="form-check">
+                        <input type="checkbox" name="membroIds" th:value="${p.id}" class="form-check-input"
+                               th:checked="${colegiado.membros != null && #lists.contains(colegiado.membros, p)}"/>
+                        <label class="form-check-label" th:text="${p.nome}"></label>
+                    </div>
+                </th:block>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a th:href="@{/admin/colegiados}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</th:block>
+</body>
+</html>
